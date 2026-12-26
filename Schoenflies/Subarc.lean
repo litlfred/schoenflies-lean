@@ -78,7 +78,7 @@ read through the identification of a real segment with an unordered closed inter
 theorem image_reparam_I : reparam a b '' I = uIcc a b := by
   have h : (fun θ : ℝ => a + θ • (b - a)) '' Icc (0 : ℝ) 1 = uIcc a b := by
     rw [← segment_eq_image' ℝ a b, segment_eq_uIcc]
-  simpa [reparam, smul_eq_mul] using h
+  simp only [smul_eq_mul] at h; exact h
 
 theorem mapsTo_reparam : MapsTo (reparam a b) I (uIcc a b) :=
   mapsTo_iff_image_subset.mpr image_reparam_I.subset

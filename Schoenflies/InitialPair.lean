@@ -154,16 +154,16 @@ theorem exists_isSetHomeoOn_modelCurve {C : Set Plane} (hC : IsJordanCurve C) :
   obtain ⟨h⟩ := hC.homeomorph_modelCurve
   refine ⟨fun p => if hp : p ∈ C then (h ⟨p, hp⟩ : Plane) else 0,
     fun q => if hq : q ∈ modelCurve then (h.symm ⟨q, hq⟩ : Plane) else 0, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [continuousOn_iff_continuous_restrict]
-    have : (C.restrict fun p => if hp : p ∈ C then (h ⟨p, hp⟩ : Plane) else 0) =
+  · rw [continuousOn_iff_continuous_domRestrict]
+    have : (C.domRestrict fun p => if hp : p ∈ C then (h ⟨p, hp⟩ : Plane) else 0) =
         fun p : ↥C => (h p : Plane) := by
-      funext p; simp [Set.restrict, p.2]
+      funext p; simp [Set.domRestrict, p.2]
     rw [this]
     exact continuous_subtype_val.comp h.continuous
-  · rw [continuousOn_iff_continuous_restrict]
-    have : (modelCurve.restrict fun q => if hq : q ∈ modelCurve then (h.symm ⟨q, hq⟩ : Plane)
+  · rw [continuousOn_iff_continuous_domRestrict]
+    have : (modelCurve.domRestrict fun q => if hq : q ∈ modelCurve then (h.symm ⟨q, hq⟩ : Plane)
         else 0) = fun q : ↥modelCurve => (h.symm q : Plane) := by
-      funext q; simp [Set.restrict, q.2]
+      funext q; simp [Set.domRestrict, q.2]
     rw [this]
     exact continuous_subtype_val.comp h.symm.continuous
   · intro p hp; simp only [dif_pos hp]; exact (h ⟨p, hp⟩).2

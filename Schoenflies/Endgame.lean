@@ -115,18 +115,18 @@ theorem exists_isHomeoOn_of_homeomorph {S T : Set Plane} (e : ↥S ≃ₜ ↥T) 
     ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, fun z hz => dif_pos hz⟩
   · exact fun z hz => by simp only [dif_pos hz]; exact (e ⟨z, hz⟩).2
   · exact fun w hw => by simp only [dif_pos hw]; exact (e.symm ⟨w, hw⟩).2
-  · rw [continuousOn_iff_continuous_restrict]
-    have heq : (S.restrict fun z => if hz : z ∈ S then (e ⟨z, hz⟩ : Plane) else z) =
+  · rw [continuousOn_iff_continuous_domRestrict]
+    have heq : (S.domRestrict fun z => if hz : z ∈ S then (e ⟨z, hz⟩ : Plane) else z) =
         fun z : ↥S => (e z : Plane) := by
       funext z
-      simp only [Set.restrict_apply, dif_pos z.2]
+      simp only [Set.domRestrict_apply, dif_pos z.2]
     rw [heq]
     exact continuous_subtype_val.comp e.continuous
-  · rw [continuousOn_iff_continuous_restrict]
-    have heq : (T.restrict fun w => if hw : w ∈ T then (e.symm ⟨w, hw⟩ : Plane) else w) =
+  · rw [continuousOn_iff_continuous_domRestrict]
+    have heq : (T.domRestrict fun w => if hw : w ∈ T then (e.symm ⟨w, hw⟩ : Plane) else w) =
         fun w : ↥T => (e.symm w : Plane) := by
       funext w
-      simp only [Set.restrict_apply, dif_pos w.2]
+      simp only [Set.domRestrict_apply, dif_pos w.2]
     rw [heq]
     exact continuous_subtype_val.comp e.symm.continuous
   · intro z hz
